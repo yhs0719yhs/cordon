@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" font-family="'JetBrains Mono','IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6b7683"/>
+    </marker>
+    <marker id="arrLime" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#c9f24d"/>
+    </marker>
+    <style>
+      .bg { fill: #0b0e10; }
+      .box { fill: #12161a; stroke: #2a333b; stroke-width: 1.3; }
+      .box-soft { fill: #0f1316; stroke: #232b32; stroke-width: 1.1; }
+      .box-lime { fill: #131a10; stroke: #c9f24d; stroke-width: 1.5; }
+      .box-blue { fill: #10161d; stroke: #74a9ff; stroke-width: 1.4; }
+      .box-red { fill: #1a1212; stroke: #f06457; stroke-width: 1.4; }
+      .box-green { fill: #101a14; stroke: #63cd8d; stroke-width: 1.4; }
+      .box-amber { fill: #1a1710; stroke: #e8a842; stroke-width: 1.4; }
+      .t { fill: #e8ebef; font-size: 12px; }
+      .tb { fill: #e8ebef; font-size: 13px; font-weight: 700; letter-spacing: 0.6px; }
+      .th { fill: #c9f24d; font-size: 12.5px; font-weight: 700; letter-spacing: 1.4px; }
+      .td { fill: #8b95a1; font-size: 11px; }
+      .tf { fill: #5e6773; font-size: 10px; }
+      .line { stroke: #6b7683; stroke-width: 1.5; fill: none; }
+      .line-lime { stroke: #c9f24d; stroke-width: 1.5; fill: none; }
+      .line-dash { stroke: #4a545f; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+      .tag { fill: #c9f24d; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+      .tag-gray { fill: #6b7683; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="690" rx="14" class="bg"/>
+
+  <!-- Title -->
+  <text x="32" y="36" class="th" font-size="15">CORDON — TWO-STAGE EXECUTION GUARD FOR AI AGENTS</text>
+  <text x="32" y="56" class="tf">every tool call is normalized, checked deterministically, optionally reviewed by a bounded semantic model, and decided before anything runs</text>
+
+  <!-- Row 1: untrusted inputs + agent -->
+  <rect x="32" y="76" width="300" height="92" rx="8" class="box-soft"/>
+  <text x="48" y="98" class="tag-gray">UNTRUSTED INPUTS</text>
+  <text x="48" y="118" class="td">web page / email / file content (prompt injection)</text>
+  <text x="48" y="134" class="td">third-party MCP tool descriptions &amp; results</text>
+  <text x="48" y="150" class="td">model hallucinations / goal drift</text>
+
+  <rect x="360" y="76" width="210" height="92" rx="8" class="box"/>
+  <text x="376" y="98" class="tag-gray">AGENT</text>
+  <text x="376" y="120" class="tb">LLM + tools</text>
+  <text x="376" y="138" class="td">Claude Code · MCP client</text>
+  <text x="376" y="154" class="td">custom agent loop</text>
+
+  <line x1="332" y1="122" x2="356" y2="122" class="line" marker-end="url(#arr)"/>
+
+  <!-- Tool call arrow to guard -->
+  <line x1="570" y1="122" x2="626" y2="122" class="line-lime" marker-end="url(#arrLime)"/>
+  <text x="574" y="114" class="tag">TOOL CALL</text>
+  <text x="574" y="140" class="tf">shell · file · net · mcp</text>
+
+  <!-- Guard container -->
+  <rect x="632" y="76" width="536" height="420" rx="10" fill="#0d1114" stroke="#232b32" stroke-width="1.2"/>
+  <text x="648" y="98" class="tag">CORDON GUARD</text>
+  <text x="1014" y="98" class="tf">fail-closed · monotonic</text>
+
+  <!-- Stage 1 -->
+  <rect x="648" y="110" width="250" height="300" rx="8" class="box-lime"/>
+  <text x="664" y="134" class="th">STAGE 1 · STATIC</text>
+  <text x="664" y="150" class="tf">deterministic · offline · ~1 ms</text>
+
+  <rect x="662" y="162" width="222" height="46" rx="6" class="box"/>
+  <text x="674" y="180" class="t" font-size="11.5" font-weight="700">Shell parser</text>
+  <text x="674" y="197" class="td">lexer → AST → pipelines, quoting</text>
+
+  <rect x="662" y="214" width="222" height="58" rx="6" class="box"/>
+  <text x="674" y="232" class="t" font-size="11.5" font-weight="700">De-obfuscation</text>
+  <text x="674" y="247" class="td">$IFS · quotes · $'\x..' · $(echo)</text>
+  <text x="674" y="262" class="td">base64/xxd/rev/printf · eval · bash -c</text>
+
+  <rect x="662" y="278" width="222" height="58" rx="6" class="box"/>
+  <text x="674" y="296" class="t" font-size="11.5" font-weight="700">Taint analysis</text>
+  <text x="674" y="311" class="td">secret file/env → pipe → network sink</text>
+  <text x="674" y="326" class="td">vars · cmd-subst · DNS tunneling</text>
+
+  <rect x="662" y="342" width="222" height="56" rx="6" class="box"/>
+  <text x="674" y="360" class="t" font-size="11.5" font-weight="700">Paths &amp; network</text>
+  <text x="674" y="375" class="td">normalize · symlinks · sensitive catalog</text>
+  <text x="674" y="390" class="td">SSRF · decimal/octal IP · homoglyph</text>
+
+  <text x="664" y="404" class="tf">+ MCP tool-poison scan · policy scopes · rules</text>
+
+  <!-- Stage 2 -->
+  <rect x="914" y="110" width="238" height="300" rx="8" class="box-blue"/>
+  <text x="930" y="134" class="th" fill="#74a9ff">STAGE 2 · SEMANTIC AI</text>
+  <text x="930" y="150" class="tf">only when ambiguous · escalates only</text>
+
+  <rect x="928" y="162" width="210" height="46" rx="6" class="box"/>
+  <text x="940" y="180" class="t" font-size="11.5" font-weight="700">Redaction</text>
+  <text x="940" y="197" class="td">mask secrets before leaving the host</text>
+
+  <rect x="928" y="214" width="210" height="46" rx="6" class="box"/>
+  <text x="940" y="232" class="t" font-size="11.5" font-weight="700">Isolated prompt</text>
+  <text x="940" y="249" class="td">action wrapped as untrusted data</text>
+
+  <rect x="928" y="266" width="210" height="58" rx="6" class="box"/>
+  <text x="940" y="284" class="t" font-size="11.5" font-weight="700">Provider</text>
+  <text x="940" y="299" class="td">OpenAI / Anthropic / Ollama</text>
+  <text x="940" y="314" class="td">or built-in offline mock engine</text>
+
+  <rect x="928" y="330" width="210" height="66" rx="6" class="box-amber"/>
+  <text x="940" y="348" class="t" font-size="11.5" font-weight="700" fill="#e8a842">Strict validation</text>
+  <text x="940" y="363" class="td">JSON schema · timeout · error</text>
+  <text x="940" y="378" class="td">→ fail-closed (confirm)</text>
+
+  <line x1="900" y1="260" x2="922" y2="260" class="line-lime" marker-end="url(#arrLime)"/>
+  <text x="932" y="428" class="tf">AI can escalate allow→confirm→block, never downgrade</text>
+
+  <!-- Verdict chain -->
+  <line x1="774" y1="410" x2="774" y2="442" class="line-lime" marker-end="url(#arrLime)"/>
+  <line x1="1033" y1="410" x2="1033" y2="442" class="line" marker-end="url(#arr)"/>
+  <line x1="928" y1="442" x2="790" y2="446" class="line"/>
+
+  <rect x="648" y="452" width="504" height="34" rx="7" class="box"/>
+  <text x="664" y="474" class="t" font-size="11.5" font-weight="700">VERDICT GATE</text>
+  <text x="800" y="474" class="td">risk = weighted findings · thresholds: confirm ≥ 35 · block ≥ 70 · forced rules</text>
+
+  <!-- Outputs from gate -->
+  <line x1="1196" y1="122" x2="1226" y2="122" class="line" marker-end="url(#arr)"/>
+
+  <!-- Right column: guardrail outcomes -->
+  <rect x="648" y="512" width="156" height="52" rx="7" class="box-green"/>
+  <text x="726" y="535" class="tb" fill="#63cd8d" text-anchor="middle">ALLOW</text>
+  <text x="726" y="552" class="tf" text-anchor="middle">execute · fast path</text>
+
+  <rect x="822" y="512" width="156" height="52" rx="7" class="box-amber"/>
+  <text x="900" y="535" class="tb" fill="#e8a842" text-anchor="middle">CONFIRM</text>
+  <text x="900" y="552" class="tf" text-anchor="middle">hold for a human</text>
+
+  <rect x="996" y="512" width="172" height="52" rx="7" class="box-red"/>
+  <text x="1082" y="535" class="tb" fill="#f06457" text-anchor="middle">BLOCK</text>
+  <text x="1082" y="552" class="tf" text-anchor="middle">never reaches the tool</text>
+
+  <line x1="726" y1="486" x2="726" y2="508" class="line" marker-end="url(#arr)"/>
+  <line x1="900" y1="486" x2="900" y2="508" class="line" marker-end="url(#arr)"/>
+  <line x1="1082" y1="486" x2="1082" y2="508" class="line" marker-end="url(#arr)"/>
+
+  <!-- Audit + patch studio row -->
+  <rect x="32" y="300" width="300" height="92" rx="8" class="box"/>
+  <text x="48" y="322" class="tag-gray">TAMPER-EVIDENT AUDIT</text>
+  <text x="48" y="342" class="td">every decision → JSONL hash chain</text>
+  <text x="48" y="358" class="td">sha256(prevHash + entry) · redacted</text>
+  <text x="48" y="374" class="tf">cordon audit verify audit.jsonl</text>
+
+  <line x1="648" y1="300" x2="336" y2="340" class="line-dash" marker-end="url(#arr)"/>
+
+  <rect x="32" y="424" width="538" height="140" rx="8" class="box"/>
+  <text x="48" y="448" class="tag">RED-TEAM LAB</text>
+  <text x="48" y="466" class="td">44 attack scenarios (10 categories) · 21 benign controls</text>
+  <text x="48" y="482" class="td">mutation fuzzer: 12 obfuscation mutators → 302 variants</text>
+  <text x="48" y="498" class="tf">result: 44/44 caught · 21/21 benign allowed · 0/302 evasions</text>
+
+  <text x="48" y="526" class="tag">PATCH STUDIO</text>
+  <text x="48" y="543" class="td">finding / template / requirement → candidate policy rule</text>
+  <text x="48" y="557" class="td">deterministic verifier: samples + full benign corpus → apply</text>
+
+  <line x1="576" y1="466" x2="626" y2="466" class="line-dash" marker-end="url(#arr)"/>
+  <text x="590" y="458" class="tf">tests the</text>
+  <text x="590" y="482" class="tf">guard</text>
+
+  <!-- Footer -->
+  <text x="32" y="640" class="tf">Integrations: Claude Code PreToolUse hook (exit 2 blocks) · MCP stdio proxy (filters tools/call, scans tools/list) · CLI (`cordon check`) · HTTP API + dashboard</text>
+  <text x="32" y="662" class="tf">Built for ForgeHacks December 2026 — AI + Cybersecurity track · TypeScript / Node.js · MIT License</text>
+</svg>

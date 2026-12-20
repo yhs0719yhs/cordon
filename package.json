@@ -1,0 +1,45 @@
+{
+  "name": "cordon",
+  "version": "0.1.0",
+  "description": "Cordon — a two-stage execution guard and red-team lab for AI agents and MCP servers",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "bin": {
+    "cordon": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "policies",
+    "web",
+    "fixtures",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cli": "tsx src/cli.ts",
+    "check": "tsx src/cli.ts check",
+    "redteam": "tsx src/cli.ts redteam",
+    "serve": "tsx src/cli.ts serve"
+  },
+  "dependencies": {
+    "yaml": "^2.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,36 @@
+
+> cordon@0.1.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /workspace/projects/forgehacks-december-2026
+
+ ✓ tests/stage2.test.ts (21 tests) 67ms
+ ✓ tests/guard.test.ts (12 tests) 44ms
+ ✓ tests/analyze.test.ts (14 tests) 65ms
+ ✓ tests/policy.test.ts (12 tests) 37ms
+ ✓ tests/patch.test.ts (12 tests) 168ms
+ ✓ tests/path-sensitive.test.ts (11 tests) 10ms
+ ✓ tests/deobfuscate.test.ts (16 tests) 17ms
+ ✓ tests/server.test.ts (6 tests) 227ms
+ ✓ tests/network.test.ts (11 tests) 11ms
+ ✓ tests/redteam.test.ts (8 tests) 114ms
+ ✓ tests/mcp-proxy.test.ts (2 tests) 108ms
+ ✓ tests/hook.test.ts (7 tests) 17ms
+ ✓ tests/shell-lexer.test.ts (10 tests) 8ms
+ ✓ tests/audit.test.ts (4 tests) 5ms
+ ✓ tests/shell-parser.test.ts (5 tests) 6ms
+ ✓ tests/exec.test.ts (5 tests) 2024ms
+   ✓ guarded command runner > kills commands that exceed the timeout 2004ms
+ ✓ tests/cli.test.ts (9 tests) 3856ms
+   ✓ CLI > prints help and version 682ms
+   ✓ CLI > check exits 0 for allow, 2 for confirm, 3 for block 451ms
+   ✓ CLI > hook blocks dangerous Bash calls with exit code 2 and allows benign ones 447ms
+   ✓ CLI > patch generates, verifies, and applies rules to a policy file 939ms
+   ✓ CLI > audit records decisions with --audit and verifies the chain 573ms
+
+ Test Files  17 passed (17)
+      Tests  165 passed (165)
+   Start at  11:21:59
+   Duration  5.23s (transform 647ms, setup 0ms, collect 1.68s, tests 6.79s, environment 3ms, prepare 944ms)
+

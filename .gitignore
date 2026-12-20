@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+*.log
+cordon-audit.jsonl
+.DS_Store
+coverage/

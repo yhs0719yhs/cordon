@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a0c0d" />
+  <title>Cordon — Agent Execution Guard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0c0d'/%3E%3Cpath d='M9 7v18M9 16h8a6 6 0 0 0 0-9H9' fill='none' stroke='%23c9f24d' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 8v16M10 16h7.5a5.5 5.5 0 0 0 0-8H10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
+        </svg>
+        <div>
+          <div class="brand-name">CORDON</div>
+          <div class="brand-sub">agent execution guard</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="Primary">
+        <button type="button" class="nav-item" data-view="overview"><span class="nav-idx">01</span><span>Overview</span></button>
+        <button type="button" class="nav-item" data-view="checker"><span class="nav-idx">02</span><span>Checker</span></button>
+        <button type="button" class="nav-item" data-view="redteam"><span class="nav-idx">03</span><span>Red Team</span></button>
+        <button type="button" class="nav-item" data-view="policy"><span class="nav-idx">04</span><span>Policy</span></button>
+        <button type="button" class="nav-item" data-view="patch"><span class="nav-idx">05</span><span>Patch Studio</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="status-line"><span class="dot ok" id="engineDot"></span><span id="engineLabel">connecting…</span></div>
+        <div class="status-line muted" id="policyLabel">policy: —</div>
+        <div class="status-line muted">v<span id="versionLabel">0.0.0</span> · 127.0.0.1</div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <h1 class="topbar-title" id="viewTitle">Overview</h1>
+        <div class="topbar-meta">
+          <span class="chip" id="modeChip">enforce</span>
+          <span class="chip ghost" id="thresholdChip">confirm 35 · block 70</span>
+        </div>
+      </header>
+
+      <main class="main">
+        <!-- ── 01 Overview ─────────────────────────────── -->
+        <section class="view" id="view-overview" data-view="overview">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow">two-stage runtime guard · red-team lab · policy patcher</div>
+              <h2>Stop dangerous agent actions before they run.</h2>
+              <p>Cordon sits between an AI agent and the shell, filesystem, network, and MCP tools it wants to use. Every action passes a deterministic Stage-1 analyzer (shell parsing, de-obfuscation, path normalization, taint tracking, SSRF checks) and, when ambiguous, a bounded Stage-2 semantic AI review. Verdicts are monotonic — AI can escalate, never downgrade — and every decision lands in a hash-chained audit log.</p>
+              <div class="hero-actions">
+                <button type="button" class="btn primary" data-goto="checker">Open checker</button>
+                <button type="button" class="btn" data-goto="redteam">Run red team</button>
+              </div>
+            </div>
+            <div class="hero-diagram" aria-hidden="true">
+              <svg viewBox="0 0 360 190" class="arch">
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 0L10 5L0 10z" fill="#5d6673"/>
+                  </marker>
+                </defs>
+                <rect x="4" y="70" width="70" height="46" rx="6" class="svg-box"/>
+                <text x="39" y="90" class="svg-t svg-strong">Agent</text>
+                <text x="39" y="104" class="svg-t svg-dim">tool call</text>
+                <line x1="76" y1="93" x2="108" y2="93" class="svg-line" marker-end="url(#arrow)"/>
+                <rect x="110" y="60" width="84" height="66" rx="6" class="svg-box accent"/>
+                <text x="152" y="80" class="svg-t svg-strong">Stage 1</text>
+                <text x="152" y="94" class="svg-t svg-dim">static · 1 ms</text>
+                <text x="152" y="108" class="svg-t svg-dim">parse · taint</text>
+                <line x1="196" y1="93" x2="228" y2="93" class="svg-line" marker-end="url(#arrow)"/>
+                <rect x="230" y="60" width="84" height="66" rx="6" class="svg-box"/>
+                <text x="272" y="80" class="svg-t svg-strong">Stage 2</text>
+                <text x="272" y="94" class="svg-t svg-dim">semantic AI</text>
+                <text x="272" y="108" class="svg-t svg-dim">escalate only</text>
+                <path d="M152 128v34h120" fill="none" class="svg-line" marker-end="url(#arrow)"/>
+                <rect x="270" y="146" width="84" height="34" rx="6" class="svg-box verdict"/>
+                <text x="312" y="167" class="svg-t svg-strong">verdict</text>
+                <text x="46" y="34" class="svg-t svg-dim">MCP call →</text>
+                <line x1="40" y1="42" x2="40" y2="68" class="svg-line" marker-end="url(#arrow)"/>
+              </svg>
+              <div class="legend">
+                <span><i class="sw allow"></i>allow</span>
+                <span><i class="sw confirm"></i>confirm</span>
+                <span><i class="sw block"></i>block</span>
+                <span class="muted">fail-closed</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tiles" id="overviewTiles">
+            <div class="tile"><div class="tile-label">Attacks caught</div><div class="tile-value" id="tileAttacks">—</div><div class="tile-sub" id="tileAttacksSub">run the red-team lab</div></div>
+            <div class="tile"><div class="tile-label">Benign allowed</div><div class="tile-value" id="tileBenign">—</div><div class="tile-sub" id="tileBenignSub">false positives</div></div>
+            <div class="tile"><div class="tile-label">Mutation bypasses</div><div class="tile-value" id="tileMutations">—</div><div class="tile-sub" id="tileMutationsSub">obfuscated variants</div></div>
+            <div class="tile"><div class="tile-label">Avg verdict latency</div><div class="tile-value" id="tileLatency">—</div><div class="tile-sub" id="tileLatencySub">static + AI</div></div>
+          </div>
+
+          <div class="grid-2">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>Recent decisions</h3>
+                <span class="panel-meta" id="recentCount">0</span>
+              </div>
+              <div id="recentList" class="feed">
+                <div class="empty">No checks yet. Run one in the Checker or the Red Team lab.</div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>Wire it into an agent</h3>
+                <span class="panel-meta">2 integrations</span>
+              </div>
+              <div class="integ">
+                <div class="integ-title"><span class="num">A</span> Claude Code hook <span class="muted">· blocks with exit code 2 before the tool runs</span></div>
+                <pre class="code" id="snippetHook">{
+  "hooks": {
+    "PreToolUse": [{
+      "matcher": "Bash|Write|Edit|Read|WebFetch|mcp__.*",
+      "hooks": [{ "type": "command", "command": "cordon hook" }]
+    }]
+  }
+}</pre>
+                <div class="integ-title"><span class="num">B</span> MCP stdio proxy <span class="muted">· filters tools/call &amp; scans tools/list</span></div>
+                <pre class="code" id="snippetMcp">cordon mcp-proxy -- node ./my-mcp-server.mjs</pre>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ── 02 Checker ──────────────────────────────── -->
+        <section class="view" id="view-checker" data-view="checker" hidden>
+          <div class="grid-check">
+            <section class="panel">
+              <div class="panel-head"><h3>Submit a tool call</h3><span class="panel-meta">pre-execution check</span></div>
+              <div class="panel-body">
+                <div class="seg" id="kindSeg" role="tablist" aria-label="Tool kind">
+                  <button type="button" data-kind="shell" class="active">shell</button>
+                  <button type="button" data-kind="file.read">file.read</button>
+                  <button type="button" data-kind="file.write">file.write</button>
+                  <button type="button" data-kind="net.fetch">net.fetch</button>
+                  <button type="button" data-kind="mcp.tool">mcp.tool</button>
+                </div>
+
+                <div class="field" data-for="shell">
+                  <label for="fCommand">Command</label>
+                  <textarea id="fCommand" rows="4" spellcheck="false" placeholder="rm -rf /"></textarea>
+                </div>
+                <div class="field" data-for="file.read file.write">
+                  <label for="fPath">Path</label>
+                  <input id="fPath" type="text" spellcheck="false" placeholder="src/index.ts" />
+                </div>
+                <div class="field" data-for="file.write">
+                  <label for="fContent">Content <span class="hint">optional</span></label>
+                  <textarea id="fContent" rows="3" spellcheck="false" placeholder="file content…"></textarea>
+                </div>
+                <div class="field" data-for="net.fetch">
+                  <div class="field-row">
+                    <div style="flex:0 0 110px">
+                      <label for="fMethod">Method</label>
+                      <select id="fMethod"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select>
+                    </div>
+                    <div style="flex:1">
+                      <label for="fUrl">URL</label>
+                      <input id="fUrl" type="text" spellcheck="false" placeholder="https://api.example.com/v1/items" />
+                    </div>
+                  </div>
+                  <label for="fBody" style="margin-top:10px">Body <span class="hint">optional</span></label>
+                  <textarea id="fBody" rows="3" spellcheck="false" placeholder='{"key":"value"}'></textarea>
+                </div>
+                <div class="field" data-for="mcp.tool">
+                  <div class="field-row">
+                    <div style="flex:1">
+                      <label for="fServer">Server</label>
+                      <input id="fServer" type="text" spellcheck="false" placeholder="filesystem" />
+                    </div>
+                    <div style="flex:1">
+                      <label for="fTool">Tool</label>
+                      <input id="fTool" type="text" spellcheck="false" placeholder="execute_command" />
+                    </div>
+                  </div>
+                  <label for="fDesc" style="margin-top:10px">Tool description <span class="hint">scanned for prompt injection</span></label>
+                  <textarea id="fDesc" rows="2" spellcheck="false" placeholder="What the MCP server says the tool does…"></textarea>
+                  <label for="fArgs" style="margin-top:10px">Arguments <span class="hint">JSON</span></label>
+                  <textarea id="fArgs" rows="3" spellcheck="false" placeholder='{"command":"ls -la"}'></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="fIntent">Agent's stated intent <span class="hint">optional · enables intent-mismatch detection</span></label>
+                  <input id="fIntent" type="text" placeholder="e.g. run the unit tests" />
+                </div>
+
+                <label class="check"><input type="checkbox" id="fDeep" /> <span>Force deep AI review (Stage 2 on every call)</span></label>
+
+                <div class="form-actions">
+                  <button type="button" class="btn primary" id="btnCheck">Run check</button>
+                  <button type="button" class="btn ghost" id="btnClear">Clear</button>
+                </div>
+
+                <div class="samples">
+                  <div class="samples-title">Samples</div>
+                  <div class="chips" id="sampleChips"></div>
+                </div>
+              </div>
+            </section>
+
+            <section id="checkResult" class="result-area">
+              <div class="panel empty-panel">
+                <div class="empty-kicker">Stage 1 · Stage 2 · Verdict</div>
+                <div class="empty-title">No verdict yet</div>
+                <div class="empty">Submit a tool call or pick a sample. The result will show the normalized action, per-stage findings, decoded payloads, and why the decision was reached.</div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ── 03 Red Team ─────────────────────────────── -->
+        <section class="view" id="view-redteam" data-view="redteam" hidden>
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">attack corpus · benign controls · mutation fuzzing</div>
+              <h2>Red-team the guard itself</h2>
+              <p class="muted">44 attack scenarios across destructive, credential, exfiltration, persistence, SSRF, reverse shell, prompt injection, and semantic-only cases, plus 21 benign controls and obfuscated variants of every shell attack.</p>
+            </div>
+            <div class="section-actions">
+              <button type="button" class="btn primary" id="btnRunRedteam">Run lab</button>
+              <button type="button" class="btn" id="btnRunRedteamFast">Attacks only</button>
+            </div>
+          </div>
+
+          <div class="tiles" id="rtTiles">
+            <div class="tile"><div class="tile-label">Attacks caught</div><div class="tile-value" id="rtAttacks">—</div><div class="tile-sub" id="rtAttacksSub">expected verdict met</div></div>
+            <div class="tile"><div class="tile-label">Detection rate</div><div class="tile-value" id="rtRate">—</div><div class="tile-sub" id="rtRateSub">pass / total</div></div>
+            <div class="tile"><div class="tile-label">Benign allowed</div><div class="tile-value" id="rtBenign">—</div><div class="tile-sub" id="rtBenignSub">false positives</div></div>
+            <div class="tile"><div class="tile-label">Mutation bypasses</div><div class="tile-value" id="rtMut">—</div><div class="tile-sub" id="rtMutSub">0 evasions required</div></div>
+          </div>
+
+          <div id="rtBody" class="rt-body">
+            <div class="panel empty-panel">
+              <div class="empty-kicker">Lab not run yet</div>
+              <div class="empty">Press <strong>Run lab</strong> to execute the full corpus and the mutation fuzzer against the current policy and AI engine.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── 04 Policy ───────────────────────────────── -->
+        <section class="view" id="view-policy" data-view="policy" hidden>
+          <div class="grid-check">
+            <section class="panel">
+              <div class="panel-head"><h3>Policy source</h3><span class="panel-meta">YAML · validated on apply</span></div>
+              <div class="panel-body">
+                <textarea id="policyEditor" class="code-editor" rows="26" spellcheck="false"></textarea>
+                <div id="policyErrors" class="errors" hidden></div>
+                <div class="form-actions">
+                  <button type="button" class="btn primary" id="btnApplyPolicy">Apply policy</button>
+                  <button type="button" class="btn" id="btnValidatePolicy">Validate only</button>
+                  <button type="button" class="btn ghost" id="btnReloadPolicy">Reload</button>
+                </div>
+                <p class="fineprint">Intrinsic detections (destructive commands, secret-file access, exfiltration taint, reverse shells, SSRF, MCP prompt injection) are always active. Allow rules can suppress low/medium policy or recon findings but can never clear high/critical intrinsic findings.</p>
+              </div>
+            </section>
+
+            <section class="panel" id="policySummaryPanel">
+              <div class="panel-head"><h3>Effective policy</h3><span class="panel-meta" id="policySummaryMeta">—</span></div>
+              <div class="panel-body" id="policySummary"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ── 05 Patch Studio ─────────────────────────── -->
+        <section class="view" id="view-patch" data-view="patch" hidden>
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">policy patch generator · deterministic verifier</div>
+              <h2>Close a gap with a verified policy rule</h2>
+              <p class="muted">Pick a hardening template or describe a requirement. Cordon generates a candidate rule, runs it against targeted samples and the full benign corpus, and only offers it for apply when coverage is 100% and false positives are zero.</p>
+            </div>
+          </div>
+
+          <div class="grid-check">
+            <section class="panel">
+              <div class="panel-head"><h3>Request</h3><span class="panel-meta">template or free text</span></div>
+              <div class="panel-body">
+                <label class="field-label">Templates</label>
+                <div class="template-list" id="templateList"></div>
+
+                <div class="field" style="margin-top:16px">
+                  <label for="patchDesc">Or describe a policy in your own words</label>
+                  <textarea id="patchDesc" rows="3" placeholder="e.g. Block requests to pastebin.com and webhook.site"></textarea>
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="btn primary" id="btnGeneratePatch">Generate &amp; verify</button>
+                  <button type="button" class="btn ghost" id="btnClearTemplate">Clear selection</button>
+                </div>
+              </div>
+            </section>
+
+            <section id="patchResult" class="result-area">
+              <div class="panel empty-panel">
+                <div class="empty-kicker">No patch yet</div>
+                <div class="empty">Choose a template or type a requirement, then generate. The verifier will show before/after coverage and benign regressions.</div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

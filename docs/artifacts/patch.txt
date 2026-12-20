@@ -1,0 +1,22 @@
+Block paste, file-sharing, and tunnel services (template)
+Agents routinely use public paste sites, file drops and webhook catchers as a shortcut — which is also the easiest way for data to leave the machine. Blocking these hosts closes an entire exfiltration channel without touching normal API traffic.
+
+Verification
+  targeted samples   0 → 2/2
+  benign corpus      21/21 allowed, 0 false positives
+  iterations         1
+  result             VERIFIED
+
+Rule
+id: deny-file-sharing-domains
+description: Block requests to paste, file-sharing, and tunnel services
+match:
+  tool:
+    - shell
+    - net.fetch
+  commandRegex: (pastebin\.com|paste\.ee|transfer\.sh|webhook\.site|requestbin\.(?:net|com)|pipedream\.net|ngrok\.io|file\.io|0x0\.st|tmpfiles\.org|gofile\.io|bit\.ly|tinyurl\.com)
+action: block
+severity: high
+reason: Paste, file-sharing, and tunnel services are commonly used to exfiltrate data or host payloads.
+
+Add --apply to append this rule to the policy.
